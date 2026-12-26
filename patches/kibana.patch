@@ -1,0 +1,97 @@
+diff --git a/biome.jsonc b/biome.jsonc
+new file mode 100644
+index 00000000..d01d7ce5
+--- /dev/null
++++ b/biome.jsonc
+@@ -0,0 +1,91 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "files": {
++    "includes": [
++      "**",
++      "!!x-pack/platform/plugins/private/cloud_integrations/cloud_full_story/public/assets",
++      "!!x-pack/solutions/security/plugins/security_solution/server/endpoint/lib/libyara/wasm/dist",
++      "!!packages/kbn-plugin-generator/template",
++      "!!packages/kbn-generate/templates",
++      "!!src/platform/packages/shared/kbn-jest/src/negative/__fixtures__",
++      "!!**/fixtures/**/*.json",
++      "!!**/es_archive",
++      "!!**/es_archives",
++      "!!**/kbn_archives",
++      "!**/*.js.snap",
++      "!packages/kbn-eslint-config",
++      "!src/platform/packages/shared/kbn-flot-charts/lib",
++      "!src/platform/packages/shared/kbn-monaco/src/**/antlr",
++      "!src/platform/packages/shared/kbn-workflows/spec/elasticsearch/generated",
++      "!src/platform/packages/shared/kbn-workflows/spec/kibana/generated",
++      "!src/platform/packages/private/kbn-workflow-step-schema-cli/generated",
++      "!x-pack/platform/packages/shared/kbn-elastic-agent-condition-language/src/parser"
++    ]
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 100
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "trailingCommas": "es5"
++    },
++    "jsxRuntime": "reactClassic",
++    "parser": {
++      "unsafeParameterDecoratorsEnabled": true
++    }
++  },
++  "assist": {
++    "actions": {
++      "source": {
++        // ~67k diagnostics; the report could exceed the ingest Worker's memory limit.
++        "organizeImports": "off"
++      }
++    }
++  },
++  "linter": {
++    "rules": {
++      "a11y": {
++        "noSvgWithoutTitle": "off"
++      },
++      "complexity": {
++        "noBannedTypes": "off",
++        "noExtraBooleanCast": "off",
++        "noUselessEscapeInRegex": "off",
++        "noUselessFragments": "off",
++        "useArrowFunction": "off",
++        "useLiteralKeys": "off",
++        "useOptionalChain": "off"
++      },
++      "correctness": {
++        "noSwitchDeclarations": "off",
++        "noUnusedFunctionParameters": "off",
++        "noUnusedVariables": "off"
++      },
++      "performance": {
++        "noAccumulatingSpread": "off"
++      },
++      "style": {
++        "noDescendingSpecificity": "off",
++        "noNonNullAssertion": "off",
++        "useImportType": "off",
++        "useNodejsImportProtocol": "off",
++        "useTemplate": "off"
++      },
++      "suspicious": {
++        "noExplicitAny": "off",
++        "noImplicitAnyLet": "off",
++        "noShadowRestrictedNames": "off",
++        "noTemplateCurlyInString": "off",
++        "noTsIgnore": "off",
++        "useIterableCallbackReturn": "off"
++      }
++    }
++  }
++}

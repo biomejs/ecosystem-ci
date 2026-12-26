@@ -1,0 +1,53 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..26f9c70
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,47 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 120
++  },
++  "css": {
++    "parser": {
++      "tailwindDirectives": true
++    }
++  },
++  "html": {
++    "experimentalFullSupportEnabled": true,
++    "formatter": {
++      "enabled": true
++    }
++  },
++  "linter": {
++    "rules": {
++      "a11y": {
++        "useButtonType": "off"
++      },
++      "style": {
++        "noNonNullAssertion": "off"
++      },
++      "suspicious": {
++        "noExplicitAny": "off"
++      }
++    },
++    "domains": {
++      "vue": "all"
++    }
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "semicolons": "asNeeded",
++      "arrowParentheses": "asNeeded",
++      "trailingCommas": "all"
++    }
++  }
++}

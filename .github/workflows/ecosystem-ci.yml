@@ -207,6 +207,46 @@ jobs:
           - id: poketernity
             repository: Despair-Games/poketernity
             ref: 7fb6d12a13d528a1b70536a1a3150dd6b7049daa
+          - id: vscode
+            repository: microsoft/vscode
+            ref: 4ff5ad971b5bc474e5fc6ca8cf2386d30a85d3eb
+            patch: patches/vscode.patch
+          - id: vue
+            repository: vuejs/core
+            ref: 0ff253bfba3ee8d3d65448bd44ad890fd01b0ecd
+            patch: patches/vue.patch
+          - id: sentry
+            repository: getsentry/sentry
+            ref: 86b1728a40fc57fd64ca6fb5e7c892b17c061b8c
+            patch: patches/sentry.patch
+          - id: kibana
+            repository: elastic/kibana
+            ref: 7cd706c53f398685ee3566bd3197cd611155de1c
+            patch: patches/kibana.patch
+          - id: reka-ui
+            repository: unovue/reka-ui
+            ref: 78fb7748aa4f87cdaad60d0282002ab685d6bf58
+            patch: patches/reka-ui.patch
+          - id: it-tools
+            repository: CorentinTh/it-tools
+            ref: d505845f918e946ec300af7b36efc107e2f66e9e
+            patch: patches/it-tools.patch
+          - id: ant-design-vue
+            repository: vueComponent/ant-design-vue
+            ref: 7483836f0adac76516e527df893c3d84a7cd4005
+            patch: patches/ant-design-vue.patch
+          - id: gitlab
+            repository: gitlabhq/gitlabhq
+            ref: d7b9a6176ab4e279465ba3ee09922cde2b74de47
+            patch: patches/gitlab.patch
+          - id: primevue
+            repository: primefaces/primevue
+            ref: 36965f13dc40597deeb16192a8568308cbeb70d9
+            patch: patches/primevue.patch
+          - id: npmx
+            repository: npmx-dev/npmx.dev
+            ref: 37baa976d9df90889796c237e86538bb7aaac951
+            patch: patches/npmx.patch
 
     name: Test ${{ matrix.id }}
     needs: build-biome

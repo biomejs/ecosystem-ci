@@ -1,0 +1,102 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..3303205
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,96 @@
++{
++	"vcs": {
++		"enabled": true,
++		"clientKind": "git",
++		"useIgnoreFile": true
++	},
++	"files": {
++		"includes": [
++			"**",
++			"!!**/out-*",
++			"!!extensions/copilot/chat-lib",
++			"!!**/fixtures",
++			"!!extensions/*/test/colorize-fixtures",
++			"!!extensions/copilot/test/scenarios",
++			"!!extensions/copilot/src/extension/completions-core/**/testdata",
++			"!!extensions/css-language-features/server/test/pathCompletionFixtures",
++			"!!extensions/html-language-features/server/src/test/pathCompletionFixtures",
++			"!!extensions/typescript-language-features/test-workspace",
++			"!!extensions/vscode-api-tests/testWorkspace",
++			"!!extensions/vscode-api-tests/testWorkspace2",
++			"!**/*.d.ts",
++			"!**/typings",
++			"!**/*.snap",
++			"!extensions/**/build",
++			"!extensions/copilot/src/util/vs",
++			"!extensions/terminal-suggest/src/completions/upstream",
++			"!extensions/terminal-suggest/src/shell/*BuiltinsCache.ts",
++			"!src/**/dompurify.js",
++			"!src/**/marked.js",
++			"!src/**/semver.js",
++			"!src/vs/base/test/common/filters.perf.data.js",
++			"!src/vs/platform/agentHost/node/codex/protocol/generated",
++			"!test/unit/assert.js"
++		]
++	},
++	"formatter": {
++		"indentStyle": "tab",
++		"indentWidth": 4,
++		"lineWidth": 120
++	},
++	"javascript": {
++		"formatter": {
++			"quoteStyle": "single"
++		},
++		"parser": {
++			"unsafeParameterDecoratorsEnabled": true
++		}
++	},
++	"json": {
++		"parser": {
++			"allowComments": true,
++			"allowTrailingCommas": true
++		}
++	},
++	"linter": {
++		"rules": {
++			"complexity": {
++				"noImportantStyles": "off",
++				"noThisInStatic": "off",
++				"noUselessUndefinedInitialization": "off",
++				"useArrowFunction": "off",
++				"useLiteralKeys": "off",
++				"useOptionalChain": "off"
++			},
++			"correctness": {
++				"noUnusedFunctionParameters": "off",
++				"noUnusedVariables": "off"
++			},
++			"style": {
++				"noDescendingSpecificity": "off",
++				"noNonNullAssertion": "off",
++				"useImportType": "off",
++				"useNodejsImportProtocol": "off",
++				"useTemplate": "off"
++			},
++			"suspicious": {
++				"noAssignInExpressions": "off",
++				"noConfusingVoidType": "off",
++				"noConstEnum": "off",
++				"noExplicitAny": "off",
++				"noImplicitAnyLet": "off",
++				"noTemplateCurlyInString": "off",
++				"useIterableCallbackReturn": "off"
++			}
++		}
++	},
++	"overrides": [
++		{
++			"includes": ["**/*.yml", "**/*.yaml", "**/package.json"],
++			"formatter": {
++				"indentStyle": "space",
++				"indentWidth": 2
++			}
++		}
++	]
++}
