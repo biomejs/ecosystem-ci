@@ -53,3 +53,42 @@ updating pinned refs and remove them when upstream no longer needs the fix.
   repository's root `biome.json`.
 - `liam.patch`: adds the required `level: "error"` to the docs application's
   `noRestrictedImports` rule, preserving its restricted import paths.
+
+The following patches add a root Biome configuration to projects that do not use Biome.
+The formatter is always enabled, even when a project uses a formatter Biome
+cannot match, because the goal is to run Biome over as much real code as
+possible. Formatter options follow the project's own style where it has one.
+Each config mirrors the project's lint ignores and turns off recommended rules
+that conflict with the project's conventions in bulk, so new diagnostics stand
+out against the baseline. Vue projects enable full Vue support, template
+formatting, and every rule in the `vue` domain.
+Import sorting stays enabled to exercise more of Biome, except in Kibana.
+Paths that the project's `.gitignore` already covers are not listed, because
+`vcs.useIgnoreFile` handles them. Committed build output, test data, and fixture
+workspaces are force-ignored with `!!` so the scanner never indexes them. Vendored
+and generated sources that the project imports, along with type declarations, use
+a regular `!` exclusion so they stay available to the scanner.
+
+- `vscode.patch`: follows VS Code's `tsfmt` indentation and quote style. Enables
+  parameter decorators and JSONC parsing.
+- `vue.patch`: mirrors vuejs/core's Prettier options and parses the in-DOM
+  template examples as Vue.
+- `sentry.patch`: mirrors Sentry's `oxfmt` options and `oxlint` ignores.
+- `kibana.patch`: mirrors Kibana's Prettier options and `.eslintignore`, and uses
+  the classic JSX runtime. Import sorting is off because its ~67,000 diagnostics
+  grow the JSON report from 7 MB to 28 MB, which risks exceeding the ingest
+  Worker's 128 MB memory limit.
+- `reka-ui.patch`: approximates reka-ui's ESLint Stylistic style and enables
+  Tailwind directives.
+- `it-tools.patch`: follows it-tools' `.prettierrc`.
+- `ant-design-vue.patch`: mirrors ant-design-vue's Prettier options, Prettier
+  ignores, and ESLint ignores.
+- `gitlab.patch`: mirrors GitLab's Prettier options and ESLint ignores. It
+  force-ignores the generated GraphQL API reference in `doc/` and `doc-locale/`
+  because rendering format diffs for those files with the JSON reporter takes
+  minutes.
+- `primevue.patch`: mirrors PrimeVue's Prettier options and ignores, and enables
+  Tailwind directives.
+- `npmx.patch`: mirrors npmx's `oxfmt` options and enables Tailwind directives for
+  its UnoCSS `@apply` usage. It force-ignores the recorded API responses in
+  `test/fixtures`.

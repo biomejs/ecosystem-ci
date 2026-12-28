@@ -1,0 +1,68 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..5c2e360
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,62 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "files": {
++    "includes": ["**", "!!test/fixtures"]
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 100
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "semicolons": "asNeeded",
++      "arrowParentheses": "asNeeded",
++      "quoteProperties": "preserve"
++    }
++  },
++  "css": {
++    "parser": {
++      "tailwindDirectives": true
++    },
++    "formatter": {
++      "quoteStyle": "single"
++    }
++  },
++  "yaml": {
++    "formatter": {
++      "quoteStyle": "single"
++    }
++  },
++  "html": {
++    "experimentalFullSupportEnabled": true,
++    "formatter": {
++      "enabled": true,
++      "selfCloseVoidElements": "always"
++    }
++  },
++  "linter": {
++    "rules": {
++      "a11y": {
++        "noSvgWithoutTitle": "off"
++      },
++      "complexity": {
++        "noImportantStyles": "off"
++      },
++      "style": {
++        "noNonNullAssertion": "off"
++      },
++      "suspicious": {
++        "noExplicitAny": "off"
++      }
++    },
++    "domains": {
++      "vue": "all"
++    }
++  }
++}

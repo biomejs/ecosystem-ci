@@ -1,0 +1,73 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..5ac77b0
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,67 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "files": {
++    "includes": [
++      "**",
++      "!!**/*.min.js",
++      "!!fixtures",
++      "!!tests/integration/fixtures",
++      "!!tests/sentry/investigations/fixtures",
++      "!!tests/sentry/models/fixtures",
++      "!!tests/symbolicator/fixtures",
++      "!!tests/relay_integration",
++      "!!tests/sentry/grouping",
++      "!!src/sentry/data",
++      "!**/*.d.ts",
++      "!api-docs",
++      "!build-utils",
++      "!src/**/templates",
++      "!src/sentry/issues/event.schema.json",
++      "!src/sentry/static/sentry/js",
++      "!static/app/data/world.json",
++      "!static/packages/icons",
++      "!static/packages/scraps",
++      "!pnpm-lock.yaml"
++    ]
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 90,
++    "bracketSpacing": false
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "trailingCommas": "es5",
++      "arrowParentheses": "asNeeded"
++    }
++  },
++  "linter": {
++    "rules": {
++      "a11y": {
++        "noSvgWithoutTitle": "off"
++      },
++      "complexity": {
++        "useRegexLiterals": "off"
++      },
++      "correctness": {
++        "noComponentHookFactories": "off"
++      },
++      "style": {
++        "noNonNullAssertion": "off",
++        "useImportType": "off",
++        "useTemplate": "off"
++      },
++      "suspicious": {
++        "noArrayIndexKey": "off",
++        "noExplicitAny": "off",
++        "useIterableCallbackReturn": "off"
++      }
++    }
++  }
++}

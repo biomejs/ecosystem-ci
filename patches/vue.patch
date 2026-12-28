@@ -1,0 +1,97 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..f59a74c
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,91 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "files": {
++    "includes": ["**", "!**/CHANGELOG*.md"]
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 80
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "semicolons": "asNeeded",
++      "arrowParentheses": "asNeeded"
++    }
++  },
++  "linter": {
++    "rules": {
++      "complexity": {
++        "noBannedTypes": "off",
++        "noCommaOperator": "off",
++        "useOptionalChain": "off"
++      },
++      "correctness": {
++        "noUnusedFunctionParameters": "off"
++      },
++      "style": {
++        "noNonNullAssertion": "off",
++        "useConst": "off",
++        "useImportType": "error",
++        "useTemplate": "off"
++      },
++      "suspicious": {
++        "noAssignInExpressions": "off",
++        "noConsole": {
++          "level": "error",
++          "options": {
++            "allow": ["warn", "error", "info"]
++          }
++        },
++        "noConstEnum": "error",
++        "noExplicitAny": "off",
++        "noImplicitAnyLet": "off",
++        "useIterableCallbackReturn": "off"
++      }
++    },
++    "domains": {
++      "vue": "all"
++    }
++  },
++  "overrides": [
++    {
++      "includes": [
++        "packages/vue/examples/**/*.html",
++        "packages/vue/__tests__/e2e/**/*.html"
++      ],
++      "html": {
++        "parser": {
++          "vue": true
++        }
++      }
++    },
++    {
++      "includes": [
++        "**/__tests__/**",
++        "packages-private/**",
++        "scripts/**",
++        "*.js",
++        "*.ts"
++      ],
++      "linter": {
++        "rules": {
++          "suspicious": {
++            "noConsole": "off"
++          }
++        }
++      }
++    }
++  ],
++  "html": {
++    "experimentalFullSupportEnabled": true,
++    "formatter": {
++      "enabled": true
++    }
++  }
++}

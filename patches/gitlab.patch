@@ -1,0 +1,72 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..3971418
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,66 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "files": {
++    "includes": [
++      "**",
++      "!!tmp",
++      "!!public",
++      "!vendor",
++      "!!vendor/gems",
++      "!!spec/fixtures",
++      "!!fixtures/lib/gitlab/graphql",
++      "!!spec/frontend/scripts/infection_scanner/fixtures",
++      "!!doc/api/graphql/reference",
++      "!!doc-locale/**/api/graphql/reference",
++      "!app/assets/javascripts/lib/utils/path_helpers/*.js",
++      "!.eslint_todo",
++      "!.dependency_cruiser_todo"
++    ]
++  },
++  "formatter": {
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 100
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "trailingCommas": "all"
++    }
++  },
++  "css": {
++    "parser": {
++      "tailwindDirectives": true
++    }
++  },
++  "html": {
++    "experimentalFullSupportEnabled": true,
++    "formatter": {
++      "enabled": true
++    }
++  },
++  "linter": {
++    "domains": {
++      "vue": "all"
++    },
++    "rules": {
++      "complexity": {
++        "noImportantStyles": "off",
++        "useOptionalChain": "off"
++      },
++      "correctness": {
++        "noUnusedFunctionParameters": "off"
++      },
++      "style": {
++        "noDescendingSpecificity": "off"
++      },
++      "suspicious": {
++        "useIterableCallbackReturn": "off"
++      }
++    }
++  }
++}

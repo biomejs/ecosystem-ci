@@ -1,0 +1,77 @@
+diff --git a/biome.json b/biome.json
+new file mode 100644
+index 0000000..a374716
+--- /dev/null
++++ b/biome.json
+@@ -0,0 +1,71 @@
++{
++  "vcs": {
++    "enabled": true,
++    "clientKind": "git",
++    "useIgnoreFile": true
++  },
++  "formatter": {
++    "includes": [
++      "**",
++      "!**/*.svg",
++      "!**/*.yml",
++      "!**/assets/**",
++      "!**/*.snap",
++      "!**/*.html",
++      "!**/*.sh"
++    ],
++    "indentStyle": "space",
++    "indentWidth": 2,
++    "lineWidth": 100
++  },
++  "javascript": {
++    "formatter": {
++      "quoteStyle": "single",
++      "arrowParentheses": "asNeeded",
++      "trailingCommas": "all"
++    }
++  },
++  "html": {
++    "experimentalFullSupportEnabled": true,
++    "formatter": {
++      "enabled": true,
++      "selfCloseVoidElements": "always",
++      "whitespaceSensitivity": "ignore"
++    }
++  },
++  "linter": {
++    "includes": [
++      "**",
++      "!**/*.spec.*",
++      "!**/style/**",
++      "!**/*.html",
++      "!components/test/**",
++      "!components/version/version.ts",
++      "!site/src/router/demoRoutes.js"
++    ],
++    "rules": {
++      "a11y": {
++        "useValidAnchor": "off"
++      },
++      "complexity": {
++        "useArrowFunction": "off",
++        "useOptionalChain": "off"
++      },
++      "correctness": {
++        "noUnusedFunctionParameters": "off"
++      },
++      "style": {
++        "noNonNullAssertion": "off",
++        "useTemplate": "off"
++      },
++      "suspicious": {
++        "noDoubleEquals": "off",
++        "noExplicitAny": "off",
++        "noTemplateCurlyInString": "off"
++      }
++    },
++    "domains": {
++      "vue": "all"
++    }
++  }
++}
